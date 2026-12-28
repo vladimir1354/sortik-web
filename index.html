@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <style>
+
+  #about,#why{background:#0b6b4f;color:#fff}
+  #about h2,#why .sec-title{color:#fff}
+  #why .sec-title .accent,#why .perk h3,#about .try{color:#dbf88f}
+  #about .try{border-color:#dbf88f}
+  #about p,#why .perk p{color:#dcefe4}
+  #about .store{background:#000;color:#fff}
+  #about .stat{background:#095a43;border:1px solid #2c8a6c;box-shadow:none}
+  #about .stat b{color:#dbf88f}
+  #about .stat span{color:#dcefe4}
+  #why .items-svg{display:none}
+</style>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06483A">
+<title>Сортик — сортируйте правильно</title>
+<meta name="description" content="Сортик определяет вид отхода по фото и подсказывает, в какой контейнер его выбросить.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="landing.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}.drop{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<!-- ============ ШАПКА ============ -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <button class="burger" id="burger" aria-label="Меню"><span></span><span></span></button>
+    <nav class="nav-left">
+      <a href="scanner.html">Сканер</a>
+      <a href="#about">О проекте</a>
+      <a href="#how">Как это работает</a>
+    </nav>
+    <a class="nav-logo" href="#top">
+      <span class="logo-img"><!-- свой логотип: <img src="icons/logo.svg" alt=""> --></span>
+      <span class="logo-word">Сортик</span>
+    </a>
+    <div class="nav-right">
+      <a href="#footer">Партнёрам</a>
+      <a class="btn-dark" href="#download">Скачать приложение</a>
+      <span class="lang">RU</span>
+    </div>
+  </div>
+  <div class="drawer" id="drawer">
+    <a href="scanner.html">Сканер</a>
+    <a href="#about">О проекте</a>
+    <a href="#how">Как это работает</a>
+    <a href="#download">Скачать приложение</a>
+    <a href="#footer">Партнёрам</a>
+  </div>
+</header>
+
+<!-- Вся страница лежит поверх большого логотипа и «открывает» его при прокрутке -->
+<div class="page" id="page">
+
+<!-- ============ ВИДЕО-ШАПКА ============ -->
+<section class="hero" id="top" data-nav="dark">
+  <video class="hero-video"
+         autoplay
+         muted
+         loop
+         playsinline
+         preload="metadata">
+    <source src="media/header-vid.mp4" type="video/mp4">
+  </video>
+
+  <div class="hero-shade"></div>
+
+  <div class="hero-text">
+    <p class="eyebrow">Раздельный сбор — это просто</p>
+    <h1>Чистый город<br>начинается<br>с вас</h1>
+    <a class="more" href="#about">Узнать больше</a>
+  </div>
+</section>
+
+<!-- ============ О ПРОДУКТЕ ============ -->
+<section class="intro" id="about" data-nav="dark">
+  <div class="wrap narrow reveal">
+    <h2>Сортировка без головной боли</h2>
+    <p>Сортик определяет вид отхода по фото и подсказывает, в какой контейнер его выбросить. Никаких таблиц и правил: наведите камеру и получите ответ.</p>
+    <div class="stores" id="download">
+      <a class="store" href="#" data-soon><small>Скачать в</small><b>App Store</b></a>
+      <a class="store" href="#" data-soon><small>Доступно в</small><b>Google Play</b></a>
+    </div>
+    <a class="try" href="scanner.html">Или попробуйте сканер прямо в браузере →</a>
+    <div class="stats">
+      <div class="stat"><b>12</b><span>видов отходов</span></div>
+      <div class="stat"><b>94,7%</b><span>точность на тестовой выборке</span></div>
+      <div class="stat"><b>1 фото</b><span>и ответ за секунды</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПАКЕТ ============ -->
+<section class="bagsec" id="why" data-nav="dark">
+  <div class="wrap">
+    <h2 class="sec-title">Зачем пользоваться <span class="accent">Сортиком?</span></h2>
+    <div class="bag-grid">
+
+      <div class="perks left">
+        <div class="perk reveal">
+          <span class="p-ico"><!-- иконка: <img src="icons/perk1.svg" alt=""> --></span>
+          <h3>Баллы за каждый правильно отсортированный предмет</h3>
+          <p>Сканируйте, сортируйте и копите баллы.</p>
+        </div>
+        <div class="perk reveal">
+          <span class="p-ico"></span>
+          <h3>Скидки у партнёров</h3>
+          <p>Меняйте баллы на бонусы в магазинах и кафе рядом с вами.</p>
+        </div>
+      </div>
+
+      <div class="bag-wrap reveal" id="bagWrap">
+        <div class="bag-photo">
+
+          <!-- предметы: лежат за пакетом, видны только над его верхним краем -->
+          <svg class="items-svg" viewBox="0 18 360 230" aria-hidden="true">
+            <g class="drop" style="--d:.2s">
+              <rect x="86" y="58" width="48" height="170" rx="14" fill="#BFE6F5" stroke="#8CC9E0" stroke-width="2"/>
+              <rect x="98" y="34" width="24" height="28" rx="5" fill="#BFE6F5" stroke="#8CC9E0" stroke-width="2"/>
+              <rect x="96" y="22" width="28" height="16" rx="4" fill="#FF8A3D"/>
+              <rect x="86" y="100" width="48" height="34" fill="#FF8A3D" opacity=".9"/>
+              <rect x="94" y="70" width="6" height="110" rx="3" fill="#fff" opacity=".6"/>
+            </g>
+            <g class="drop" style="--d:.55s">
+              <rect x="162" y="86" width="56" height="150" rx="16" fill="#8EDDB4" stroke="#4FB98A" stroke-width="2"/>
+              <rect x="180" y="44" width="20" height="46" rx="4" fill="#8EDDB4" stroke="#4FB98A" stroke-width="2"/>
+              <rect x="177" y="34" width="26" height="12" rx="3" fill="#4FB98A"/>
+              <rect x="172" y="100" width="7" height="100" rx="3.5" fill="#fff" opacity=".65"/>
+            </g>
+            <g class="drop" style="--d:.9s">
+              <rect x="246" y="96" width="60" height="140" rx="8" fill="#DCE3E9" stroke="#AEB9C2" stroke-width="2"/>
+              <ellipse cx="276" cy="96" rx="30" ry="7" fill="#EEF2F5" stroke="#AEB9C2" stroke-width="2"/>
+              <rect x="246" y="140" width="60" height="30" fill="#FF7A59"/>
+              <rect x="254" y="112" width="6" height="100" rx="3" fill="#fff" opacity=".75"/>
+            </g>
+            <path class="spark" style="--d:1.5s" d="M312 52 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z" fill="#FF8A3D"/>
+            <path class="spark" style="--d:2.1s" d="M46 108 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z" fill="#14A77C"/>
+          </svg>
+
+          <!-- пакет с логотипом -->
+          <div class="bag-front">
+            <img class="bag-img" src="media/bag.png" alt="Пакет Сортика">
+            <div class="bag-logo">
+              <span class="bag-ring"></span>
+              <!-- свой логотип вместо текста: <img src="icons/logo.svg" alt=""> -->
+              <span class="bag-word">Сортик</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="perks right">
+        <div class="perk reveal">
+          <span class="p-ico"></span>
+          <h3>Карта пунктов приёма</h3>
+          <p>Батарейки, стекло, одежда: найдите ближайший пункт.</p>
+        </div>
+        <div class="perk reveal">
+          <span class="p-ico"></span>
+          <h3>Ваш вклад в цифрах</h3>
+          <p>Смотрите, сколько отходов вы отправили на переработку.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ КАК ПОЛЬЗОВАТЬСЯ (листается только кликом) ============ -->
+<section class="tour" id="how" data-nav="dark">
+  <div class="tour-in">
+
+    <div class="tour-text">
+      <div class="copies">
+        <div class="copy-item on">
+          <p class="kicker">Как пользоваться приложением</p>
+          <h2>Шаг первый</h2>
+          <p class="lead">Наведите камеру на предмет или выберите фото из галереи.</p>
+        </div>
+        <div class="copy-item">
+          <p class="kicker">Как пользоваться приложением</p>
+          <h2>Шаг второй</h2>
+          <p class="lead">Сортик назовёт вид отхода и покажет, в какой контейнер его выбросить.</p>
+        </div>
+        <div class="copy-item">
+          <p class="kicker">Как пользоваться приложением</p>
+          <h2>Шаг третий</h2>
+          <p class="lead">Следуйте совету: ополоснуть, сплющить, снять крышку. И выбросьте правильно.</p>
+        </div>
+        <div class="copy-item">
+          <p class="kicker">Как пользоваться приложением</p>
+          <h2>Шаг четвёртый</h2>
+          <p class="lead">Копите баллы за каждый правильно отсортированный предмет и меняйте их у партнёров.</p>
+        </div>
+      </div>
+
+      <div class="tour-ctrl">
+        <button class="arr prev" id="tPrev" aria-label="Назад"></button>
+        <div class="tdots" id="tDots">
+          <button aria-label="Шаг 1"></button>
+          <button aria-label="Шаг 2"></button>
+          <button aria-label="Шаг 3"></button>
+          <button aria-label="Шаг 4"></button>
+        </div>
+        <button class="arr next" id="tNext" aria-label="Вперёд"></button>
+      </div>
+    </div>
+
+    <div class="tour-visual">
+      <div class="big">
+        <div class="bg on" style="background-image:url('media/step1.jpg')"></div>
+        <div class="bg" style="background-image:url('media/step2.jpg')"></div>
+        <div class="bg" style="background-image:url('media/step3.jpg')"></div>
+        <div class="bg" style="background-image:url('media/step4.jpg')"></div>
+      </div>
+      <div class="small" style="background-image:url('media/step-small.jpg')"></div>
+
+      <!-- Телефон с интерфейсом. Если на ваших фото уже есть телефон с приложением, удалите этот блок -->
+      <div class="tour-phone" aria-hidden="true">
+        <div class="tp-screen">
+
+          <div class="ps on">
+            <div class="cam">
+              <div class="frame"><i></i><i></i><i></i><i></i></div>
+              <p>Наведите на предмет</p>
+              <div class="shutter"></div>
+            </div>
+          </div>
+
+          <div class="ps">
+            <div class="ps-top"><small>Сортик</small><b>Результат</b></div>
+            <div class="ps-card">
+              <span class="ps-badge">Контейнер: Пластик</span>
+              <h4>Пластик</h4>
+              <div class="ps-bar"><span style="width:94%"></span></div>
+              <em>Уверенность 94%</em>
+            </div>
+          </div>
+
+          <div class="ps">
+            <div class="ps-top"><small>Совет</small><b>Выбросьте правильно</b></div>
+            <div class="ps-card">
+              <ul class="ps-list"><li>Сполосните</li><li>Сожмите</li><li>Снимите крышку</li></ul>
+            </div>
+          </div>
+
+          <div class="ps">
+            <div class="ps-top"><small>Ваш вклад</small><b>+10 баллов</b></div>
+            <div class="ps-card">
+              <p>До награды</p>
+              <div class="ps-bar"><span style="width:60%"></span></div>
+              <em>60 из 100 баллов</em>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ ИЗОБРАЖЕНИЕ-БЛОК (параллакс и раскрытие при прокрутке) ============ -->
+<section class="separate-block" id="photoBlock" data-nav="dark">
+  <div class="photo-frame">
+    <img id="photoImg"
+         src="media/seperate-block.jpg"
+         alt="Раздельный сбор отходов">
+  </div>
+</section>
+
+<!-- ============ ПОДВАЛ (верхняя часть) ============ -->
+<footer id="footer" data-nav="dark">
+  <div class="foot-a">
+    <div class="foot-logo"><span class="logo-img"></span><span class="logo-word">Сортик</span></div>
+    <nav class="foot-links">
+      <a href="#about">О проекте</a>
+      <a href="#">Пресса</a>
+      <a href="#">Поддержка</a>
+      <a href="#">Партнёрам</a>
+      <a href="#">Разработчикам</a>
+    </nav>
+    <div class="socials">
+      <a href="#"><span class="s-ico"></span>Telegram</a>
+      <a href="#"><span class="s-ico"></span>VK</a>
+      <a href="#"><span class="s-ico"></span>YouTube</a>
+    </div>
+    <div class="stores">
+      <a class="store" href="#" data-soon><small>Скачать в</small><b>App Store</b></a>
+      <a class="store" href="#" data-soon><small>Доступно в</small><b>Google Play</b></a>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /page -->
+
+<!-- ============ ПОДВАЛ (нижняя часть с большим логотипом, лежит под страницей) ============ -->
+<div class="foot-b" id="footB">
+  <div class="giant" id="giant" aria-label="СОРТИК"><span>С</span><span>О</span><span>Р</span><span>Т</span><span>И</span><span>К</span></div>
+  <div class="legal">
+    <a href="#">Документы</a>
+    <a href="#">Политика конфиденциальности</a>
+    <a href="#">Cookie</a>
+    <a href="#">Условия использования</a>
+    <a href="#">Связаться с нами</a>
+    <a href="#">Источники данных</a>
+    <a href="#">Статус</a>
+  </div>
+  <p class="copy">© <span id="year">2026</span> Сортик. Все права защищены.</p>
+</div>
+
+<div class="toast" id="toast">Приложение скоро появится</div>
+<script src="landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#19221a" />
+    <title>Сканер — Сортик</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap');
+      :root{color-scheme:dark;--bg:#19221a;--card:#222d22;--line:#384631;--lime:#dbf88f;--text:#f3f6e6;--muted:#b5c1ad}
+      *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.5 Onest,system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}h1,h2,h3,p{margin:0}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--lime);outline-offset:4px} [hidden]{display:none!important}
+      .wrap{width:min(1280px,calc(100% - 96px));margin-inline:auto}.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+      .top{border-bottom:1px solid var(--line)}.bar{height:78px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}.logo{text-decoration:none;font-size:35px;line-height:1;letter-spacing:-.085em;font-weight:900;justify-self:start;display:flex;align-items:center;min-height:44px}.logo span{color:var(--lime)}
+      nav{display:flex;gap:4px;background:#202b20;border:1px solid var(--line);padding:4px;border-radius:14px}nav a{display:flex;align-items:center;gap:8px;padding:0 17px;min-height:44px;border-radius:10px;text-decoration:none;font-weight:600;color:var(--muted)}nav .icon{width:17px;height:17px}nav a[aria-current]{background:var(--lime);color:var(--bg)}nav a:not([aria-current]):hover{background:var(--line);color:var(--text)}
+      #status{justify-self:end;display:flex;align-items:center;gap:9px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:14px;white-space:nowrap}.status-dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px #dbf88f18}
+      main{padding-top:34px;padding-bottom:42px}.hero{display:grid;grid-template-columns:1.12fr 1fr;border:1px solid var(--line);background:var(--card);border-radius:28px;overflow:hidden}.intro{padding:34px 38px 30px;min-width:0}.eyebrow{display:flex;align-items:center;gap:9px;color:var(--lime);font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.eyebrow .icon{width:17px;height:17px}h1{margin:15px 0 14px;font-weight:800;font-size:clamp(45px,5.05vw,76px);line-height:.97;letter-spacing:-.067em}h1 span{color:var(--lime)}.lead{color:var(--muted);font-size:17px;max-width:440px}
+      #actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border:1px solid var(--line);border-radius:12px;background:#2b3829;padding:0 17px;font-weight:700;text-decoration:none}.btn .icon{width:20px;height:20px}.btn:hover{border-color:var(--lime)}.primary{background:var(--lime);color:var(--bg);border-color:var(--lime)}.primary:hover{background:#ebffb7}
+      .drop{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:70px;border:1px dashed #627359;background:#1c271d;border-radius:12px;text-align:left;color:var(--text);padding:10px}.drop>.icon{color:var(--lime)}.drop:hover,.drop.over{border-color:var(--lime);background:#2a3828}.drop small{display:block;color:var(--muted);font-size:14px}
+      .art{margin:12px 12px 12px 0;min-width:0;position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate;border-radius:19px;border:1px solid #536642;background:radial-gradient(ellipse at 50% 52%,#4b6331,#2d4327 62%,#263a24);min-height:360px}.art::before{content:"";position:absolute;z-index:-1;inset:0;background-image:linear-gradient(#d0ef9d13 1px,transparent 1px),linear-gradient(90deg,#d0ef9d13 1px,transparent 1px);background-size:27px 27px;background-position:center;mask-image:radial-gradient(ellipse,#000 32%,#0006 100%)}.art>svg{position:absolute;width:100%;height:100%;inset:0}.art-top,.art-bottom{position:absolute;left:17px;right:17px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#e2f4c0;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.art-top{top:17px}.art-bottom{bottom:17px}.art-tag{border:1px solid #829a68;background:#263a24;padding:5px 9px;border-radius:6px}.art-tag::before{content:"";display:inline-block;width:6px;height:6px;background:var(--lime);border-radius:50%;margin:0 7px 2px 0}
+      .dashboard{display:grid;grid-template-columns:1.55fr 1fr;gap:28px;margin-top:31px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:13px}.section-head h2{font-size:29px;line-height:1.12;letter-spacing:-.055em}.badge{border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--muted);white-space:nowrap;font-size:12px;font-weight:600}.bins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.bin{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:11px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px;min-height:104px;font-weight:650;line-height:1.23;text-decoration:none}.bin:hover,.scan:hover{border-color:var(--lime)}.tile{width:37px;height:37px;border-radius:10px;display:inline-grid;place-items:center;color:var(--tone);background:color-mix(in srgb,var(--tone) 14%,#222d22);flex:none}.tile .icon{width:21px;height:21px}
+      .paper{--tone:#f3d393}.plastic{--tone:#dbf88f}.metal{--tone:#cfbdfd}.glass{--tone:#a9e8e1}.organic{--tone:#ffc39a}.danger{--tone:#ffb2b0}.clothes{--tone:#f9bce0}.mixed{--tone:#c4cec0}
+      .recent{display:grid;gap:7px}.scan{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:11px;text-align:left;min-height:58px;padding:7px 11px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px}.scan strong,.scan small{display:block}.scan small{color:var(--muted);font-size:14px}.scan>.icon{width:17px;color:var(--muted)}.text-link{color:var(--lime);text-decoration:none;display:inline-flex;align-items:center;gap:5px;min-height:44px;font-weight:650;font-size:14px;white-space:nowrap}.text-link:hover{text-decoration:underline}.text-link .icon{width:16px;height:16px}
+      .tip{margin-top:12px;display:flex;align-items:flex-start;gap:12px;border:1px solid #536542;background:#2b3a25;border-radius:15px;padding:13px}.tip strong{color:var(--lime)}.tip p{color:var(--text);font-size:14px;margin-top:2px}.foot{border-top:1px solid var(--line);padding:16px 0;color:var(--muted);font-size:14px}.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+      .subpage{min-height:55vh}.subpage h1{font-size:clamp(42px,6vw,67px);margin:12px 0 23px}.list{display:grid;gap:10px;max-width:750px}.guide-card{display:flex;gap:13px;align-items:flex-start;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.guide-card p{color:var(--muted);margin-top:3px}
+      dialog{color:var(--text);width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);padding:20px;border:1px solid #657956;border-radius:22px;background:var(--card)}dialog::backdrop{background:#0d160ddb}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.dialog-head h2,.result-title{font-size:25px;letter-spacing:-.045em}.close{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:#2b3829}.result-art{width:100%;height:190px;background:#30432a;border:1px solid var(--line);border-radius:14px;object-fit:contain;display:grid;place-items:center;margin-bottom:14px}.result-art .icon{width:72px;height:72px}.result-meta{color:var(--muted);margin:3px 0 10px}.confidence{width:100%;accent-color:var(--lime);height:9px;margin-bottom:10px}.result-tip{padding:12px;border-radius:10px;background:#2c3d26}.notice{color:var(--lime);margin-top:8px}
+      @media(max-width:1050px){.wrap{width:calc(100% - 56px)}.intro{padding:27px}.dashboard{gap:19px}.bins{grid-template-columns:repeat(2,minmax(0,1fr))}.bin{min-height:84px;flex-direction:row;align-items:center;justify-content:flex-start}.art{min-height:330px}}
+      @media(max-width:760px){.wrap{width:calc(100% - 32px)}.bar{height:auto;padding:10px 0;grid-template-columns:1fr auto;gap:7px}.bar nav{grid-column:1/-1;grid-row:2;justify-self:stretch}.bar nav a{flex:1;justify-content:center;padding:0 5px;gap:5px}main{padding-top:19px}.hero,.dashboard{grid-template-columns:1fr}.intro{padding:23px 19px}.art{margin:0 9px 9px;min-height:260px}.dashboard{margin-top:24px;gap:24px}.section-head h2{font-size:25px}}
+      @media(max-width:350px){.bar nav .icon{display:none}h1{font-size:39px}.bin{padding:8px}.art-bottom{letter-spacing:0}}
+    </style>
+  </head>
+  <style>
+  .art-scan{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+    min-height:52px;padding:0 30px;border:0;border-radius:99px;
+    background:#dbf88f;color:#19221a;font-weight:800;font-size:17px;
+    box-shadow:0 0 0 7px #19221a99}
+  .art-scan:hover{background:#ebffb7}
+  #status{display:none}
+</style>
+
+  <body>
+    <!-- figma:body-start -->
+    <svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-scan" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3m1-4h16"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.4"/><path d="m3 17 5-5 4 4 4-6 5 6"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+      <symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zm8 0v5h4M9 12h6m-6 4h6"/></symbol>
+      <symbol id="i-plastic" viewBox="0 0 24 24"><path d="M10 3h4v4l3 4v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9l3-4zm-3 10h10M7 17h10M10 6h4"/></symbol>
+      <symbol id="i-metal" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="3"/><path d="M7 7h10M7 17h10m-6-13 2-2m-2 11h2"/></symbol>
+      <symbol id="i-glass" viewBox="0 0 24 24"><path d="M8 4h8m-8 0v4l-2 3v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7l-2-3V4M6 12h12M8 2h8"/></symbol>
+      <symbol id="i-organic" viewBox="0 0 24 24"><path d="M5 16C3 7 11 4 21 3c0 11-5 17-12 15l-4-2Zm-2 5L15 9"/></symbol>
+      <symbol id="i-danger" viewBox="0 0 24 24"><path d="m10.4 4.4-8 14a1 1 0 0 0 1 1.6h17.2a1 1 0 0 0 1-1.6l-8-14a1.8 1.8 0 0 0-3.2 0ZM12 9v4m0 3h.01"/></symbol>
+      <symbol id="i-clothes" viewBox="0 0 24 24"><path d="m8 4-6 4 3 5 3-2v9h8v-9l3 2 3-5-6-4c-1 3-7 3-8 0Z"/></symbol>
+      <symbol id="i-mixed" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13m-7 4v5m3-5v5"/></symbol>
+      <symbol id="i-tip" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4m-5-6c0-2-3-2.5-3-6a6 6 0 1 1 12 0c0 3.5-3 4-3 6z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    </svg>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="logo" href="#scan" aria-label="Сортик — сканер">сортик<span>.</span></a>
+        <nav aria-label="Главное меню">
+          <a data-tab="scan" href="#scan" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>Сканер</a>
+          <a data-tab="history" href="#history"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>История</a>
+          <a data-tab="guide" href="#guide"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Гид</a>
+        </nav>
+        <div id="status" role="status"><span class="status-dot" aria-hidden="true"></span><span id="statusText">Демо-режим</span></div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="screen-scan" aria-labelledby="scan-title">
+        <div class="hero">
+          <div class="intro">
+            <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg> Умный сканер</div>
+            <h1 id="scan-title" tabindex="-1">Что будем<br><span>сортировать?</span></h1>
+            <p class="lead">Загрузи фото отходов. Сортик подскажет, к какой категории они относятся и куда их выбросить.</p>
+            <div id="actions">
+              <button id="cam" class="btn primary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Сфотографировать</button>
+              <button id="gal" class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>Выбрать из галереи</button>
+              <input id="camera-file" type="file" accept="image/*" capture="environment" hidden>
+              <input id="gallery-file" type="file" accept="image/*" hidden>
+            </div>
+            <button id="drop" class="drop" type="button"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg><span>Или перетащи фото сюда<small>Изображение до 10 МБ</small></span></button>
+            <p id="upload-notice" class="notice" role="status" hidden></p>
+          </div>
+          <div class="art">
+  <button type="button" onclick="document.getElementById('cam').click()"
+    style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;
+    height:52px;padding:0 30px;border:0;border-radius:99px;background:#dbf88f;color:#19221a;
+    font-weight:800;font-size:17px;box-shadow:0 0 0 7px #19221a99">Сканировать</button>
+            <svg viewBox="0 0 560 430" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bottle-color" x1="-64" y1="0" x2="65" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#8aad4d"/><stop offset=".28" stop-color="#edfca8"/><stop offset=".6" stop-color="#d8f580"/><stop offset="1" stop-color="#799d43"/></linearGradient>
+                <linearGradient id="label-color" x1="-62" y1="0" x2="62" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#273d23"/><stop offset=".55" stop-color="#3e5b2d"/><stop offset="1" stop-color="#253c23"/></linearGradient>
+                <linearGradient id="scan-color"><stop stop-color="#deff8b" stop-opacity="0"/><stop offset=".2" stop-color="#deff8b"/><stop offset=".8" stop-color="#deff8b"/><stop offset="1" stop-color="#deff8b" stop-opacity="0"/></linearGradient>
+                <filter id="scan-glow" x="0" y="-5" width="1" height="11"><feGaussianBlur stdDeviation="4"/></filter>
+              </defs>
+              <g stroke="#a9cb76"><circle cx="280" cy="215" r="166" opacity=".26"/><circle cx="280" cy="215" r="133" opacity=".38" stroke-dasharray="3 7"/><circle cx="280" cy="215" r="100" opacity=".26"/><path d="M280 44v34m0 274v34M107 215h37m272 0h37" opacity=".6"/></g>
+              <g stroke="#ddfa96" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M161 121V94h27m184 0h27v27m0 185v27h-27m-184 0h-27v-27"/><path d="M128 155v16m-8-8h16m301 94v22m-11-11h22M408 61v14m-7-7h14M113 316v10m-5-5h10" opacity=".74"/></g>
+              <ellipse cx="281" cy="363" rx="92" ry="12" fill="#192719" opacity=".6"/>
+              <g transform="translate(282 207) rotate(23)">
+                <path d="M-20-123h40v32c0 13 13 19 27 31 11 10 16 20 16 35v144c0 18-11 27-26 25-7-1-13-5-18-5s-11 7-19 7-14-7-19-7-11 4-18 5c-15 2-26-7-26-25V-25c0-15 5-25 16-35 14-12 27-18 27-31Z" fill="url(#bottle-color)" stroke="#efffb2" stroke-width="2"/>
+                <path d="M-42-48c-8 9-9 16-9 28v134m91-158c8 8 10 16 10 26v131M-50 113c26 8 74 8 100 0M-46 126c21 6 71 6 92 0M-46-34c22 8 69 8 92 0M-43-47c22 6 64 6 86 0M-15-96h30" stroke="#f2ffb5" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+                <path d="M-62-11c30 10 94 10 124 0v85c-30 11-94 11-124 0Z" fill="url(#label-color)" stroke="#5e783e" stroke-width="2"/>
+                <path d="M-61 1c30 9 92 9 122 0M-61 63c30 10 92 10 122 0" stroke="#a6c170" opacity=".6"/>
+                <circle cy="32" r="24" stroke="#a6c170" stroke-dasharray="2 4"/>
+                <path d="M-10 37c0-11 9-15 21-16-1 13-7 21-17 20m-7 5L4 29" stroke="#e5fca1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="-28" y="-144" width="56" height="26" rx="5" fill="#b9e269" stroke="#efffb2" stroke-width="2"/><path d="M-19-139v15m8-15v15m7-15v15m8-15v15m7-15v15m8-15v15" stroke="#6c913d" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <path d="M116 228h328" stroke="url(#scan-color)" stroke-width="9" filter="url(#scan-glow)"/><path d="M110 228h340" stroke="url(#scan-color)" stroke-width="1.5"/>
+            </svg>
+            <div class="art-top"><span class="art-tag">В поле сканера</span><span>01 / 08</span></div>
+            <div class="art-bottom"><span>Образец · Пластик</span><span>ПЭТ 01</span></div>
+          </div>
+        </div>
+        <div class="dashboard">
+          <section aria-labelledby="bins-title">
+            <div class="section-head"><h2 id="bins-title">Категории отходов</h2><span class="badge">8 категорий</span></div>
+            <div id="binsRow" class="bins"></div>
+          </section>
+          <div>
+            <section aria-labelledby="recent-title">
+              <div class="section-head"><h2 id="recent-title">Недавние сканы</h2><a class="text-link" href="#history">Вся история <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+              <div id="recentRow" class="recent"></div>
+            </section>
+            <aside class="tip" id="dayTip"><span class="tile plastic"><svg class="icon" aria-hidden="true"><use href="#i-tip"/></svg></span><div><strong>Совет Сортика</strong><p>Сомни пустую пластиковую бутылку перед сдачей — она займёт меньше места в контейнере.</p></div></aside>
+          </div>
+        </div>
+      </section>
+      <section id="screen-history" class="subpage" aria-labelledby="history-title" hidden>
+        <div class="eyebrow">Сортик / История</div><h1 id="history-title" tabindex="-1">История сканов</h1>
+        <div id="historyBody" class="list"></div>
+      </section>
+      <section id="screen-guide" class="subpage" aria-labelledby="guide-title" hidden>
+        <div class="eyebrow">Сортик / Гид</div><h1 id="guide-title" tabindex="-1">Гид по сортировке</h1>
+        <div id="guideBody" class="list"></div>
+      </section>
+    </main>
+    <footer class="foot"><div class="wrap"><span>Сортик. Сортируй с умом.</span><span>Правила приёма отходов зависят от города.</span></div></footer>
+    <dialog id="sheet" aria-labelledby="result-heading">
+      <div class="dialog-head"><h2 id="result-heading">Результат скана</h2><form method="dialog"><button id="back" class="close" aria-label="Закрыть результат" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
+      <div id="sheetBody"></div>
+    </dialog>
+    <!-- Скрипт демонстрации можно заменить своим обработчиком, сохранив разметку и ID. -->
+    <script>
+      (() => {
+        const $ = id => document.getElementById(id);
+        const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+        const bins = [
+          ['paper','Макулатура','Сдай чистую сухую бумагу и картон в контейнер для макулатуры.'],
+          ['plastic','Пластик','Ополосни упаковку и проверь маркировку: не все виды пластика принимают в одном контейнере.'],
+          ['metal','Металл','Ополосни пустую банку и сдай в контейнер для металла или смешанного вторсырья, если его принимают вместе.'],
+          ['glass','Стекло','Сдай пустую стеклянную тару в контейнер для стекла. Зеркала и керамику туда не кладут.'],
+          ['organic','Органика','Растительные остатки отправь в компост или контейнер для органики, если он есть.'],
+          ['danger','Опасные отходы','Батарейки, лампы и другие опасные отходы сдавай в специализированные пункты.'],
+          ['clothes','Одежда и обувь','Чистые вещи в хорошем состоянии можно отдать на благотворительность. Для изношенных вещей найди пункт приёма текстиля.'],
+          ['mixed','Общий мусор','Используй контейнер для смешанных отходов, если вещь нельзя сдать отдельно и она не относится к опасным отходам.']
+        ];
+        const examples = [['Пластиковая бутылка',1,98],['Алюминиевая банка',2,96]];
+        const tile = key => `<span class="tile ${key}">${icon(key)}</span>`;
+        const scanRow = ([title,i],n) => `<button class="scan" type="button" data-example="${n}">${tile(bins[i][0])}<span><strong>${title}</strong><small>${bins[i][1]} · Пример</small></span>${icon('arrow')}</button>`;
+        $('binsRow').innerHTML = bins.map(([key,title]) => `<a class="bin" href="#guide-${key}">${tile(key)}<span>${title}</span></a>`).join('');
+        $('recentRow').innerHTML = $('historyBody').innerHTML = examples.map(scanRow).join('');
+        $('guideBody').innerHTML = bins.map(([key,title,tip]) => `<article id="guide-${key}" tabindex="-1" class="guide-card">${tile(key)}<div><h2>${title}</h2><p>${tip}</p></div></article>`).join('');
+        const tabs = [...document.querySelectorAll('[data-tab]')];
+        function showTab(moveFocus) {
+          const hash = location.hash.slice(1);
+          const detail = bins.some(([key]) => hash === `guide-${key}`) ? $(hash) : null;
+          const current = detail ? 'guide' : ['history','guide'].includes(hash) ? hash : 'scan';
+          tabs.forEach(link => {
+            const active = link.dataset.tab === current;
+            $('screen-' + link.dataset.tab).hidden = !active;
+            if (active) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
+          });
+          if (moveFocus) (detail || $('screen-' + current).querySelector('h1')).focus();
+        }
+        showTab(false);
+        addEventListener('hashchange', () => showTab(true));
+        const sheet = $('sheet');
+        let objectURL, opener, cameraStream, cameraRequest;
+        function openResult(title = 'Результат скана') {
+          $('result-heading').textContent = title;
+          if (sheet.open) return;
+          opener = document.activeElement;
+          sheet.showModal();
+        }
+        sheet.addEventListener('close', () => {
+          stopCamera();
+          if (objectURL) URL.revokeObjectURL(objectURL);
+          objectURL = null;
+          if (opener instanceof HTMLElement) opener.focus();
+        });
+        function stopCamera() {
+          cameraRequest = null;
+          cameraStream?.getTracks().forEach(track => track.stop());
+          cameraStream = null;
+        }
+        document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => {
+          const [title,i,confidence] = examples[Number(button.dataset.example)];
+          const [key,category,tip] = bins[i];
+          $('sheetBody').innerHTML = `<div class="result-art ${key}" style="color:var(--tone)" role="img" aria-label="Иллюстрация: ${title}">${icon(key)}</div><h3 class="result-title">${title}</h3><p class="result-meta">${category} · Уверенность ${confidence}% (пример)</p><progress class="confidence" aria-label="Уверенность классификации" value="${confidence}" max="100"></progress><p class="result-tip">${tip}</p>`;
+          openResult();
+        }));
+        function preview(file) {
+          if (!file) return;
+          const valid = file.type.startsWith('image/') && file.size <= 10 * 1024 * 1024;
+          $('upload-notice').hidden = valid;
+          $('upload-notice').textContent = valid ? '' : 'Выбери изображение размером до 10 МБ.';
+          if (!valid) return;
+          if (!$('actions').dispatchEvent(new CustomEvent('sortik:photo', {detail:{file}, bubbles:true, cancelable:true}))) return;
+          objectURL = URL.createObjectURL(file);
+          $('sheetBody').innerHTML = '<img class="result-art" alt="Загруженный предмет"><p class="result-art" hidden>Не удалось открыть изображение.</p><h3 class="result-title">Фото загружено</h3><p class="result-meta">Категория и уверенность пока не определены.</p><p class="result-tip">Распознавание заработает после подключения модели. Примеры результатов доступны в недавних сканах.</p>';
+          const image = $('sheetBody').querySelector('img');
+          image.addEventListener('error', () => { image.hidden = true; image.nextElementSibling.hidden = false; }, {once:true});
+          image.src = objectURL;
+          openResult();
+        }
+        const gallery = $('gallery-file'), camera = $('camera-file'), drop = $('drop');
+        $('cam').addEventListener('click', async () => {
+          if (!navigator.mediaDevices?.getUserMedia) { camera.click(); return; }
+          const request = {};
+          cameraRequest = request;
+          $('sheetBody').innerHTML = '<p role="status">Запрашиваем доступ к камере…</p>';
+          openResult('Камера');
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+            if (!sheet.open || cameraRequest !== request) { stream.getTracks().forEach(track => track.stop()); return; }
+            cameraStream = stream;
+            $('sheetBody').innerHTML = '<video class="result-art" autoplay muted playsinline aria-label="Изображение с камеры"></video><button class="btn primary" type="button" disabled>Сделать снимок</button>';
+            const video = $('sheetBody').querySelector('video'), capture = $('sheetBody').querySelector('button');
+            video.addEventListener('loadedmetadata', () => { capture.disabled = false; }, {once:true});
+            video.srcObject = stream;
+            capture.addEventListener('click', () => {
+              if (!video.videoWidth) return;
+              capture.disabled = true;
+              const canvas = document.createElement('canvas');
+              const scale = Math.min(1,2000 / Math.max(video.videoWidth,video.videoHeight));
+              canvas.width = Math.round(video.videoWidth * scale);
+              canvas.height = Math.round(video.videoHeight * scale);
+              canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
+              canvas.toBlob(blob => {
+                if (!sheet.open || cameraRequest !== request) return;
+                if (!blob) { capture.disabled = false; return; }
+                stopCamera();
+                preview(new File([blob],'sortik-camera.jpg',{type:'image/jpeg'}));
+                if ($('sheetBody').contains(capture)) sheet.close();
+                else $('back').focus();
+              },'image/jpeg',.9);
+            });
+          } catch {
+            if (!sheet.open || cameraRequest !== request) return;
+            stopCamera();
+            $('sheetBody').innerHTML = '<p class="result-meta">Камера недоступна. Можно выбрать готовое фото.</p><button class="btn primary" type="button">Выбрать фото</button>';
+            $('sheetBody').querySelector('button').onclick = () => camera.click();
+          }
+        });
+        $('gal').addEventListener('click', () => gallery.click());
+        drop.addEventListener('click', () => gallery.click());
+        [gallery,camera].forEach(input => input.addEventListener('change', () => { preview(input.files[0]); input.value = ''; }));
+        ['dragenter','dragover','dragleave','drop'].forEach(type => drop.addEventListener(type, event => {
+          event.preventDefault();
+          drop.classList.toggle('over', type === 'dragenter' || type === 'dragover');
+          if (type === 'drop') preview(event.dataTransfer.files[0]);
+        }));
+      })();
+    </script>
+    <script src="tf.min.js"></script>
+    <script src="model-run.js" charset="utf-8"></script>
+  </body>
+</html>
