@@ -4,7 +4,7 @@ const drawer = document.getElementById("drawer");
 const zones = [...document.querySelectorAll("[data-nav]")];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-/* ---------- меню: прозрачное с размытием, цвет по секции ---------- */
+/* меню: прозрачное с размытием, цвет по секции */
 function updateNav() {
   let theme = "dark";
   for (const z of zones) {
@@ -19,7 +19,7 @@ function updateNav() {
 burger.addEventListener("click", () => { drawer.classList.toggle("open"); updateNav(); });
 drawer.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { drawer.classList.remove("open"); updateNav(); }));
 
-/* ---------- появление блоков при прокрутке ---------- */
+/* появление блоков при прокрутке */
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
@@ -27,7 +27,7 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.2 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-/* ---------- сообщение «скоро» на кнопках магазинов ---------- */
+/* сообщение «скоро» на кнопках магазинов */
 const toast = document.getElementById("toast");
 let timer;
 document.querySelectorAll("[data-soon]").forEach(a => a.addEventListener("click", e => {
@@ -39,7 +39,7 @@ document.querySelectorAll("[data-soon]").forEach(a => a.addEventListener("click"
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-/* ---------- «Как пользоваться»: шаги листаются ТОЛЬКО кликом ---------- */
+/* «Как пользоваться» шаги листаются только кликом */
 const tour = document.getElementById("how");
 const copies = tour.querySelectorAll(".copy-item");
 const bgs = tour.querySelectorAll(".big .bg");
@@ -63,7 +63,7 @@ document.getElementById("tNext").addEventListener("click", () => setTour(cur + 1
 dots.forEach((d, k) => d.addEventListener("click", () => setTour(k)));
 setTour(0);
 
-/* ---------- фото: раскрытие рамки + параллакс (картинка едет медленнее страницы) ---------- */
+/* фото раскрытие рамки + параллакс */
 const photo = document.getElementById("photoBlock");
 const photoImg = document.getElementById("photoImg");
 
@@ -85,7 +85,7 @@ function onPhoto() {
   photoImg.style.setProperty("--sc", (1 + 0.16 * (1 - p)).toFixed(3));
 }
 
-/* ---------- большой логотип лежит под страницей и открывается при прокрутке ---------- */
+/* большой логотип лежит под страницей и открывается при прокрутке */
 const page = document.getElementById("page");
 const footB = document.getElementById("footB");
 const giant = document.getElementById("giant");
@@ -112,7 +112,7 @@ function onGiant() {
   });
 }
 
-/* ---------- общий обработчик прокрутки ---------- */
+/* общий обработчик прокрутки */
 let ticking = false;
 function onScroll() {
   if (ticking) return;
